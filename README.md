@@ -156,7 +156,7 @@ Execution logs are generated using Logback and SLF4J and located in the `logs/` 
 
 ## 📝 Conclusion
 
-The main focus of this project was to demonstrate practical experience with **Apache Kafka messaging**, including producer and consumer implementation, message validation, and broker testing, using **Testcontainers** to provision an isolated and reproducible Kafka environment for automated backend testing.
+The main focus of this project was to demonstrate practical experience with **Apache Kafka messaging**, including producer and consumer implementation, message validation, and broker testing, using **Testcontainers** to provide an isolated and reproducible environment for testing activities.
 
 ---
 
