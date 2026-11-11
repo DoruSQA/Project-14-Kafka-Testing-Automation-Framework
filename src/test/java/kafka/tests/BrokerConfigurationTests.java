@@ -45,8 +45,6 @@ public final class BrokerConfigurationTests extends BaseTest {
 	@Test(groups = {"Smoke" }, description = "Verifies Kafka cluster connectivity and ensures that at least one broker is available.")
 	@TestCase(id = "TC_KAFKA_001", name = "Check Kafka broker availability")
 	public void checkKafkaBrokerAvailability() throws Exception {
-
-	//	logger.info("Starting test: Verify Kafka Broker Availability");
 		
 		// Node = one Kafka server from the Kafka cluster (group)
 		Collection<Node> nodes = adminClient.describeCluster().nodes().get();
@@ -55,7 +53,6 @@ public final class BrokerConfigurationTests extends BaseTest {
 		Assertions.assertThat(nodes).as("Kafka cluster should contain at least one available broker").isNotEmpty();
 		System.out.println("Kafka cluster is available. You can proceed with further testing.");
 		
-	//	logger.info("Kafka broker availability verified successfully. Brokers found: {}", nodes.size());
 	}
 
 	@AfterMethod(alwaysRun = true)

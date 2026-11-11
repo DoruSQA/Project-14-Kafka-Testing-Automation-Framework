@@ -57,9 +57,6 @@ public final class ProducerConsumerTests extends BaseTest {
 	    // Collect messages for 5 seconds
 	    List<KafkaMessage> messages =KafkaTestUtils.readAllMessages(consumer, timeout);
 
-	    // Display received messages
-	    //messages.forEach(System.out::println);
-
 	    // Verify messages
 	    Assertions.assertThat(messages).extracting(KafkaMessage::getValue).contains(firstPayload, secondPayload);
 	    
@@ -77,9 +74,6 @@ public final class ProducerConsumerTests extends BaseTest {
 
 	    // Collect messages for 5 seconds
 	    List<KafkaMessage> messages =KafkaTestUtils.readAllMessages(consumer, timeout);
-
-	    // Display received messages
-	    //messages.forEach(System.out::println);
 
 	    // Verify messages
 	    Assertions.assertThat(messages).extracting(KafkaMessage::getKey).contains(key, key2);
@@ -99,9 +93,6 @@ public final class ProducerConsumerTests extends BaseTest {
 	    // Collect messages
 	    List<KafkaMessage> messages =KafkaTestUtils.readAllMessages(consumer, timeout);
 
-	    // Display messages
-	   // messages.forEach(System.out::println);
-
 	    // Assert - Verify ordering
 	    Assertions.assertThat(messages).extracting(KafkaMessage::getValue).containsExactly(payload1, payload2, payload3);
 	}
@@ -117,9 +108,11 @@ public final class ProducerConsumerTests extends BaseTest {
 
 	    // Collect messages
 	    List<KafkaMessage> messages = KafkaTestUtils.readAllMessages(consumer, timeout);
-
-	    // Display messages
-	    //messages.forEach(System.out::println);
+		
+		/*
+	    Display messages
+	    messages.forEach(System.out::println);
+		*/
 
 	    // Assert - Verify null keys
 	    Assertions.assertThat(messages).extracting(KafkaMessage::getKey).containsOnlyNulls();
